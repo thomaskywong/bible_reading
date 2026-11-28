@@ -3,6 +3,7 @@ import requests
 from bs4 import BeautifulSoup
 import datetime as dt
 from zoneinfo import ZoneInfo
+import time
 
 # Read directly from system environment variables (populated by GitHub Secrets)
 PUSHOVER_USER = os.environ.get('PUSHOVER_USER')
@@ -74,7 +75,9 @@ def main():
 """
 
     response = send_pushover_message(message)
+    print(message)
     print(f"Pushover Response Status: {response.get('status')}")
+    time.sleep(5)
 
 
 if __name__ == '__main__':
