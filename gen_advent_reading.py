@@ -58,7 +58,8 @@ def extract_title_and_occasion(soup: BeautifulSoup) -> tuple[str, str]:
 
     h1 = soup.find('h1')
     if h1:
-        raw = re.sub(r'\s+', ' ', h1.get_text(' ', strip=True)).replace('–', '-').strip()
+        raw = re.sub(r'\s+', ' ', h1.get_text(' ', strip=True)
+                     ).replace('–', '-').strip()
         # Some pages duplicate the h1 text with or without a space.
         half = len(raw) // 2
         if raw[:half].strip() == raw[half:].strip():
@@ -188,7 +189,8 @@ def fetch_page(url: str) -> BeautifulSoup:
 
 def create_content(url: str, date_string: str | None = None) -> str:
     soup = fetch_page(url)
-    lines = [line.strip() for line in soup.get_text('\n').splitlines() if line.strip()]
+    lines = [line.strip() for line in soup.get_text(
+        '\n').splitlines() if line.strip()]
     # Prefer URL date, then caller override, then today's Hong Kong date.
     date_string = extract_date_string(url) or date_string or dt.datetime.now(
         ZoneInfo('Asia/Hong_Kong')
@@ -200,11 +202,13 @@ def create_content(url: str, date_string: str | None = None) -> str:
     first_cover_line = extract_first_cover_line(soup)
 
     if not topic:
-        topic = extract_labeled_line(lines, '主題') or card_meta.get('topic') or '主題：'
+        topic = extract_labeled_line(
+            lines, '主題') or card_meta.get('topic') or '主題：'
         if topic and not topic.startswith('主題'):
             topic = f'主題：{topic}'
     if not share:
-        share = extract_labeled_line(lines, '分享') or card_meta.get('share') or '分享：'
+        share = extract_labeled_line(
+            lines, '分享') or card_meta.get('share') or '分享：'
         if share:
             share = normalize_share(share)
 
@@ -224,6 +228,8 @@ def create_content(url: str, date_string: str | None = None) -> str:
         parts.append(after_date_line)
     parts.extend([topic, share])
 
+    parts.extend(f'原文：{url}')
+
     audio_url = extract_audio_url(soup)
     if audio_url:
         parts.append(f'收聽：{audio_url}')
@@ -231,7 +237,6 @@ def create_content(url: str, date_string: str | None = None) -> str:
         parts.append('收聽：')
 
     parts.extend([
-        f'原文：{url}',
         '',
         '©️路德會文字部',
     ])
