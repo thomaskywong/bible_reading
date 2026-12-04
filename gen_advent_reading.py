@@ -228,13 +228,13 @@ def create_content(url: str, date_string: str | None = None) -> str:
         parts.append(after_date_line)
     parts.extend([topic, share])
 
-    parts.append(f'原文：{url}')
-
     audio_url = extract_audio_url(soup)
     if audio_url:
         parts.append(f'收聽：{audio_url}')
     else:
         parts.append('收聽：')
+
+    parts.append(f'原文：{url}')
 
     parts.extend([
         '',
